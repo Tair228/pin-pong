@@ -6,12 +6,12 @@ SCORE_R = 0
 
 class Sprite(pygame.sprite.Sprite):
     def __init__(self, file_name, x, y, width, height):
-        #super().__init__()
+        super().__init__()
         self.image = pygame.transform.scale(pygame.image.load(file_name), (width, height))
         self.rect = self.image.get_rect(topleft=(x, y))
 class Ball(Sprite):
     def __init__(self):
-        super().__init__("istockphoto-484188678-612x612-no-bg-HD (carve.photos) (1).png", 350, 250, 70, 70)
+        super().__init__("ball.png", 350, 250, 70, 70)
         self.speed_x = 10
         self.speed_y = 10
     def update(self, board_L, board_R):

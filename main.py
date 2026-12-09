@@ -1,13 +1,21 @@
 import pygame 
 from random import choice
+import os
+import sys
 screen_rect = pygame.Rect(0, 0, 700, 500)
 SCORE_L = 0   
 SCORE_R = 0
 
+def resource_path(relative_path):
+    if hasattr(sys, '_MEIPASS'):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base_path, relative_path)
 class Sprite(pygame.sprite.Sprite):
     def __init__(self, file_name, x, y, width, height):
         super().__init__()
-        self.image = pygame.transform.scale(pygame.image.load(file_name), (width, height))
+        self.image = pygame.transform.scale(pygame.image.load(resource_path(file_name)), (width, height))
         self.rect = self.image.get_rect(topleft=(x, y))
 class Ball(Sprite):
     def __init__(self):
@@ -103,7 +111,7 @@ def main ():
     board_L = Board_L()
     board_R = Board_R()
     pygame.mixer.init()
-    pygame.mixer.music.load('magic-ball.mp3')
+    pygame.mixer.music.load(resource_path('magic-ball.mp3'))
     pygame.mixer.music.set_volume(0.2)
     pygame.mixer.music.play(-1)
     pygame.font.init()
